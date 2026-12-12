@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Juniper Table, a demo bistro</title>
+<meta name="claude:search" content="A demo website for a made-up neighborhood bistro. Visitors read the menu and hours and try a reservation form that sends nothing. Deep green, pale sage and butter yellow.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f7f1;--ink:#17261f;--green:#1f4d3a;--butter:#f2d266;--line:#c5cfc2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101c16;--ink:#e8eee6;--line:#34483d;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101c16;--ink:#e8eee6;--line:#34483d;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.05;margin:0 0 .6em}
+.w{max-width:960px;margin:auto;padding:0 22px}
+header{background:var(--green);color:#f5f7f1}
+nav{display:flex;flex-wrap:wrap;gap:20px;padding-top:18px}nav b{margin-right:auto}
+nav a{color:inherit}
+h1{font-size:clamp(3.5rem,13vw,8.5rem);font-weight:800;margin:72px 0 24px;letter-spacing:-.03em}
+header p{max-width:30em}
+.btn{display:inline-block;background:var(--butter);color:#17261f;border:0;border-radius:6px;padding:13px 22px;font:600 1rem Figtree,sans-serif;text-decoration:none;cursor:pointer}
+.hero{padding-bottom:64px}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+h2{font-size:2.4rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px}
+dl{margin:0}dt{display:flex;justify-content:space-between;gap:16px;font-weight:600}dd{margin:0 0 20px}
+label{display:block;font-weight:600;margin-bottom:14px}
+input,select{display:block;width:100%;margin-top:4px;padding:11px;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px}
+:focus-visible{outline:3px solid #d9a920;outline-offset:2px}
+footer{padding:32px 0;font-size:.9rem}
+
+header{background:linear-gradient(90deg,rgba(14,38,28,.92),rgba(14,38,28,.35)),url('https://unsplash.com/photos/6gcc9Z4pgWY/download?force=true&w=1800') center/cover,var(--green)}
+.hero{min-height:560px}
+.strip{display:grid;grid-template-columns:2fr 1fr;gap:12px;padding-top:12px}
+.strip div{height:340px;border-radius:6px;background:center/cover var(--green)}
+#menu{background:var(--green);color:#f5f7f1;box-shadow:0 0 0 100vmax var(--green);clip-path:inset(0 -100vmax);border:0}
+#menu h2{font-size:clamp(3rem,9vw,5rem)}#menu h3{color:var(--butter);font-size:1.7rem}
+@media(max-width:600px){.strip{grid-template-columns:1fr}.strip div{height:240px}}
+</style></head><body>
+<header><div class="w"><nav><b>Juniper Table</b><a href="#menu">Menu</a><a href="#visit">Visit</a><a href="#book">Reserve</a></nav>
+<div class="hero"><h1>Juniper<br>Table</h1><p>A small neighborhood bistro. We cook a short menu and change it when the market does.</p><a class="btn" href="#book">Reserve a table</a></div></div></header>
+<main class="w">
+<section><h2>Twelve tables, one stove</h2><p style="max-width:34em">We started Juniper Table because we wanted somewhere close to home to eat well on a weeknight. Bread is baked each morning. Soup depends on what looked good at the market. If you’re not sure what to order, ask us what we’d have.</p></section>
+<div class="strip"><div role="img" aria-label="A dish from the kitchen" style="background-image:url('https://unsplash.com/photos/hV4_DinnR_0/download?force=true&w=1200')"></div><div role="img" aria-label="The dining room" style="background-image:url('https://unsplash.com/photos/2m8_qXJKF5o/download?force=true&w=900')"></div></div>
+<section id="menu"><h2>Menu</h2><div class="cols">
+<div><h3>To start</h3><dl>
+<dt>Bread and whipped butter<span>$6</span></dt><dd>Baked this morning, with sea salt.</dd>
+<dt>Market soup<span>$9</span></dt><dd>Ask what’s in the pot.</dd>
+<dt>Beet salad<span>$12</span></dt><dd>Goat cheese, walnuts, dill.</dd></dl></div>
+<div><h3>Mains</h3><dl>
+<dt>Roast half chicken<span>$24</span></dt><dd>Lemon, garlic potatoes, pan juices.</dd>
+<dt>Mushroom pappardelle<span>$21</span></dt><dd>Thyme, parmesan, black pepper.</dd>
+<dt>Steak and fries<span>$29</span></dt><dd>Herb butter and a green salad.</dd></dl></div>
+<div><h3>Sweet</h3><dl>
+<dt>Olive oil cake<span>$9</span></dt><dd>With soft cream.</dd>
+<dt>Chocolate pot<span>$10</span></dt><dd>Small, rich, worth it.</dd></dl></div></div></section>
+<section id="visit"><h2>Visit</h2><div class="cols"><p>Tuesday to Thursday, 5 to 9 pm<br>Friday and Saturday, 5 to 10 pm<br>Sunday, 11 am to 3 pm<br>Closed Monday</p><p>24 Sample Street<br>Your Town<br>(555) 010-0142</p></div></section>
+<section id="book"><h2>Reserve a table</h2><form id="f" style="max-width:420px">
+<label>Name<input required autocomplete="name"></label>
+<label>Date<input type="date" required></label>
+<label>Time<input type="time" required></label>
+<label>Guests<select><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+<button class="btn">Reserve table</button><p id="m" role="status"></p></form></section>
+</main>
+<footer class="w">Demo website. Juniper Table is not a real business, and no reservations are sent.</footer>
+<script>document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('m').textContent='Demo only: this is where a confirmation would appear. Nothing was sent.'})</script>
+</body></html>
