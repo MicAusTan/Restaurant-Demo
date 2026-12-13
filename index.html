@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Juniper Table, a demo bistro</title>
 <meta name="claude:search" content="A demo website for a made-up neighborhood bistro. Visitors read the menu and hours and try a reservation form that sends nothing. Deep green, pale sage and butter yellow.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Caveat:wght@600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f5f7f1;--ink:#17261f;--green:#1f4d3a;--butter:#f2d266;--line:#c5cfc2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101c16;--ink:#e8eee6;--line:#34483d;color-scheme:dark}}
@@ -35,13 +35,67 @@ header{background:linear-gradient(90deg,rgba(14,38,28,.92),rgba(14,38,28,.35)),u
 #menu{background:var(--green);color:#f5f7f1;box-shadow:0 0 0 100vmax var(--green);clip-path:inset(0 -100vmax);border:0}
 #menu h2{font-size:clamp(3rem,9vw,5rem)}#menu h3{color:var(--butter);font-size:1.7rem}
 @media(max-width:600px){.strip{grid-template-columns:1fr}.strip div{height:240px}}
-</style></head><body>
-<header><div class="w"><nav><b>Juniper Table</b><a href="#menu">Menu</a><a href="#visit">Visit</a><a href="#book">Reserve</a></nav>
-<div class="hero"><h1>Juniper<br>Table</h1><p>A small neighborhood bistro. We cook a short menu and change it when the market does.</p><a class="btn" href="#book">Reserve a table</a></div></div></header>
+
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#153a2b;color:#f5f7f1}
+.bar nav{padding:14px 0}section{scroll-margin-top:60px}
+.strip{padding-bottom:64px}
+#menu{padding:72px 0}
+.card{background:#fbf6e6;color:#17261f;padding:clamp(22px,5vw,52px);border-radius:4px;outline:2px solid #1f4d3a;outline-offset:-12px;text-align:left}
+#menu .card h2{text-align:center;margin-bottom:8px}#menu .card h3{color:#1f4d3a;border-bottom:3px double #1f4d3a;padding-bottom:8px}
+.note{text-align:center;margin:0 0 36px}
+figure{margin:0;transform:rotate(2deg);background:#fff;padding:10px 10px 4px;box-shadow:0 8px 22px #0003;align-self:start}
+figure img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}figcaption{text-align:center;padding:8px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px;border-bottom:1px dashed var(--line)}td{text-align:right}
+tr.today{background:var(--butter);color:#17261f}
+.addr{font:800 1.8rem/1.3 'Bricolage Grotesque',sans-serif}.addr p:last-of-type{font:400 1rem Figtree,sans-serif}
+.fab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));box-shadow:0 6px 20px #0006;z-index:6}
+dialog{position:fixed;inset:auto 20px 0 auto;margin:0;width:min(360px,calc(100% - 40px));max-height:85vh;overflow:auto;padding:0;border:1px solid var(--line);border-radius:12px 12px 0 0;background:var(--bg);color:var(--ink);box-shadow:0 8px 40px #0007;z-index:7}
+dialog form{padding:18px}.dh{display:flex;justify-content:space-between;background:#1f4d3a;color:#fff;padding:12px 18px}.dh button{background:none;border:0;color:inherit;cursor:pointer}
+footer{padding-bottom:96px}
+.hero{padding-top:72px}.hero h1{margin-top:0}
+dialog fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:600;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button,.step button{border:1px solid var(--line);background:none;color:inherit;border-radius:6px;padding:7px 10px;font:inherit;font-size:.9rem;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--butter);color:#17261f;border-color:var(--butter);font-weight:600}
+.step{display:flex;gap:14px;align-items:center}.err{color:#b3261e;font-size:.9rem;margin:4px 0 0}
+@media(prefers-color-scheme:dark){.err{color:#ffb4ab}}
+#lang,#eb{background:none;border:1px solid;color:inherit;border-radius:6px;padding:3px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.chalk{background:#1b211e;color:#f1f3ea;border:12px solid #8a6038;border-radius:8px;padding:28px;text-align:center}.chalk h2,.chalk b{font-family:Caveat,cursive}.chalk h2{font-size:3rem;color:var(--butter)}.chalk b{display:block;font-size:2rem;line-height:1.2}.chalk form{max-width:340px;margin:auto;text-align:left}
+#lang{padding:2px;display:flex;gap:2px}#lang span{padding:1px 8px;border-radius:4px}#lang .on{background:var(--butter);color:#17261f;font-weight:600}
+.place{background:#1f4d3a;color:#f5f7f1;border-radius:10px;overflow:hidden}.place .addr{padding:22px}
+.map{height:170px;position:relative;background:linear-gradient(28deg,transparent 46%,#fff 46% 52%,transparent 52%),linear-gradient(90deg,transparent 62%,#fff 62% 66%,transparent 66%),linear-gradient(0deg,transparent 30%,#fff 30% 35%,transparent 35%),#d5dfce}
+.map i{position:absolute;left:58%;top:36%;width:34px;height:34px;background:#f2d266;border:4px solid #17261f;border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+body{transition:opacity .18s}body.fade{opacity:.25}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;margin-right:auto}.sprig{width:44px;height:22px;flex:none}.sprig.big{width:110px;height:55px;color:#4c7a62;margin-bottom:12px}
+#status{margin-right:auto;font-size:.85rem}#status::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#d98c7a;margin-right:6px}#status.open::before{background:#8ddb8d}
+dialog[open]{animation:up .25s ease-out}dialog.out{animation:up .2s ease-in reverse forwards}@keyframes up{from{opacity:0;transform:translateY(30px)}}
+.pop{animation:pop .4s}@keyframes pop{50%{transform:scale(1.12)}}
+#nudge{position:fixed;right:20px;bottom:calc(84px + env(safe-area-inset-bottom,0px));background:#fff;color:#17261f;padding:10px 14px;border-radius:8px;box-shadow:0 6px 20px #0005;cursor:pointer;z-index:6;animation:up .3s,bob 1s .3s 3}@keyframes bob{50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+#status:not(.open){visibility:hidden}
+footer{text-align:center}
+html,dialog{scrollbar-width:thin;scrollbar-color:#4c7a62 transparent}
+@supports selector(::-webkit-scrollbar){html,dialog{scrollbar-width:auto;scrollbar-color:auto}
+::-webkit-scrollbar{width:12px}::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#4c7a62;border-radius:8px;border:3px solid var(--bg)}::-webkit-scrollbar-thumb:hover{background:#1f4d3a}
+dialog::-webkit-scrollbar{width:10px}}
+#open-staff,#sl button{background:none;border:1px solid var(--line);color:inherit;border-radius:6px;padding:6px 10px;font:inherit;cursor:pointer;margin-bottom:8px}
+#staff{inset:0;margin:auto;width:min(560px,calc(100% - 32px));height:fit-content;border-radius:12px}#staff::backdrop{background:#0008}#sl{padding:18px}#sl h3{margin:14px 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}.row span{margin-right:auto}.row button{margin:0!important}
+#status{display:block;margin:0;padding:12px 18px 0}#status:not(.open){display:none}
+#status,#status:not(.open){display:block;width:max-content;margin:16px 18px 0 auto;padding:4px 14px;border:3px double;border-radius:6px;color:#b3261e;text-align:center;line-height:1.2;transform:rotate(-8deg);visibility:visible}
+#status::before{display:none}#status.open{color:#2f7a4a}#status b{display:block;font:800 1.5rem 'Bricolage Grotesque',sans-serif;letter-spacing:.14em}#status small{display:block}
+@media(prefers-color-scheme:dark){#status,#status:not(.open){color:#ff9d93}#status.open{color:#8ddb8d}}
+#status,#status:not(.open){position:absolute;top:5px;right:56px;margin:0;padding:1px 8px;background:var(--bg);line-height:1.1;pointer-events:none}
+#status b{font-size:.95rem}#status small{font-size:.65rem}
+</style></head><body id="top">
+<div class="bar"><div class="w"><nav><a class="brand" href="#top"><b>Juniper Table</b></a><a href="#menu">Menu</a><a href="#visit">Visit</a><button id="lang" type="button"></button></nav></div></div>
+<header><div class="w">
+<div class="hero"><h1>Juniper<br>Table</h1><p>A small neighborhood bistro. We cook a short menu and change it when the market does.</p></div></div></header>
 <main class="w">
 <section><h2>Twelve tables, one stove</h2><p style="max-width:34em">We started Juniper Table because we wanted somewhere close to home to eat well on a weeknight. Bread is baked each morning. Soup depends on what looked good at the market. If you’re not sure what to order, ask us what we’d have.</p></section>
 <div class="strip"><div role="img" aria-label="A dish from the kitchen" style="background-image:url('https://unsplash.com/photos/hV4_DinnR_0/download?force=true&w=1200')"></div><div role="img" aria-label="The dining room" style="background-image:url('https://unsplash.com/photos/2m8_qXJKF5o/download?force=true&w=900')"></div></div>
-<section id="menu"><h2>Menu</h2><div class="cols">
+<section id="board"><div class="chalk"><h2>Tonight at Juniper</h2><p><span>Soup</span><b id="bs">Pumpkin and ginger</b></p><p><span>Special</span><b id="bp">Grilled fish with lime butter</b></p><button id="eb" type="button">Edit the board</button><form id="bf" hidden><label><span>Soup</span><input id="is" maxlength="60"></label><label><span>Special</span><input id="ip" maxlength="60"></label><button class="btn">Save</button></form></div></section>
+<section id="menu"><div class="card"><h2>Menu</h2><p class="note">Short on purpose. Everything is cooked to order.</p><div class="cols">
 <div><h3>To start</h3><dl>
 <dt>Bread and whipped butter<span>$6</span></dt><dd>Baked this morning, with sea salt.</dd>
 <dt>Market soup<span>$9</span></dt><dd>Ask what’s in the pot.</dd>
@@ -52,15 +106,63 @@ header{background:linear-gradient(90deg,rgba(14,38,28,.92),rgba(14,38,28,.35)),u
 <dt>Steak and fries<span>$29</span></dt><dd>Herb butter and a green salad.</dd></dl></div>
 <div><h3>Sweet</h3><dl>
 <dt>Olive oil cake<span>$9</span></dt><dd>With soft cream.</dd>
-<dt>Chocolate pot<span>$10</span></dt><dd>Small, rich, worth it.</dd></dl></div></div></section>
-<section id="visit"><h2>Visit</h2><div class="cols"><p>Tuesday to Thursday, 5 to 9 pm<br>Friday and Saturday, 5 to 10 pm<br>Sunday, 11 am to 3 pm<br>Closed Monday</p><p>24 Sample Street<br>Your Town<br>(555) 010-0142</p></div></section>
-<section id="book"><h2>Reserve a table</h2><form id="f" style="max-width:420px">
-<label>Name<input required autocomplete="name"></label>
-<label>Date<input type="date" required></label>
-<label>Time<input type="time" required></label>
-<label>Guests<select><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
-<button class="btn">Reserve table</button><p id="m" role="status"></p></form></section>
+<dt>Chocolate pot<span>$10</span></dt><dd>Small, rich, worth it.</dd></dl></div><figure><img src="https://unsplash.com/photos/hV4_DinnR_0/download?force=true&w=1200" alt="Roast chicken"><figcaption>Sunday’s favorite: the roast chicken</figcaption></figure></div></div></section>
+<section id="visit"><h2>Come by</h2><div class="cols"><table><tr><th>Monday</th><td>Closed</td></tr><tr><th>Tuesday</th><td>5 – 9 pm</td></tr><tr><th>Wednesday</th><td>5 – 9 pm</td></tr><tr><th>Thursday</th><td>5 – 9 pm</td></tr><tr><th>Friday</th><td>5 – 10 pm</td></tr><tr><th>Saturday</th><td>5 – 10 pm</td></tr><tr><th>Sunday</th><td>11 am – 3 pm</td></tr></table><div class="place"><div class="map" aria-hidden="true"><i></i></div><div class="addr"><p>24 Sample Street<br>Your Town</p><p>(555) 010-0142</p><p>Walk-ins are welcome at the counter.</p><button id="copy" type="button" class="btn">Copy address</button></div></div></div></section>
+
 </main>
-<footer class="w">Demo website. Juniper Table is not a real business, and no reservations are sent.</footer>
-<script>document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('m').textContent='Demo only: this is where a confirmation would appear. Nothing was sent.'})</script>
+<footer class="w"><button id="open-staff" type="button"></button><br>Demo website. Juniper Table is not a real business, and no reservations are sent.</footer>
+<button class="btn fab" data-book>Reserve a table</button>
+<dialog id="staff"><div class="dh"><b id="sh"></b><button id="sx" type="button" aria-label="Close">✕</button></div><div id="sl"></div></dialog>
+<div id="nudge" hidden></div>
+<dialog id="d" aria-label="Reserve a table"><div class="dh"><b>Reserve a table</b><button id="x" aria-label="Close">✕</button></div><span id="status"></span><form id="f" novalidate>
+<fieldset><legend>Day</legend><div class="chips" id="days"></div><p class="err" id="ed"></p></fieldset>
+<fieldset><legend>Time</legend><div class="chips" id="times">Pick a day first.</div><p class="err" id="et"></p></fieldset>
+<fieldset><legend>Guests</legend><div class="step"><button type="button" id="less" aria-label="Fewer guests">−</button><b id="g">2</b><button type="button" id="more" aria-label="More guests">+</button></div></fieldset>
+<label>Name<input id="n" autocomplete="name"></label><p class="err" id="en"></p>
+<button class="btn">Reserve table</button></form><div id="mine" style="padding:0 18px 18px"></div><div id="done" style="padding:18px" role="status" hidden></div></dialog>
+<script>
+const D={"Copy address": "Salin alamat", "Menu": "Menu", "Visit": "Kunjungi", "A small neighborhood bistro. We cook a short menu and change it when the market does.": "Bistro kecil di lingkungan sekitar. Menu kami ringkas dan berganti mengikuti isi pasar.", "Twelve tables, one stove": "Dua belas meja, satu kompor", "We started Juniper Table because we wanted somewhere close to home to eat well on a weeknight. Bread is baked each morning. Soup depends on what looked good at the market. If you’re not sure what to order, ask us what we’d have.": "Kami membuka Juniper Table karena ingin punya tempat makan enak dekat rumah di hari kerja. Roti dipanggang setiap pagi. Sup tergantung bahan terbaik di pasar. Kalau bingung mau pesan apa, tanyakan saja pilihan kami.", "Short on purpose. Everything is cooked to order.": "Sengaja dibuat ringkas. Semua dimasak setelah dipesan.", "To start": "Pembuka", "Mains": "Hidangan utama", "Sweet": "Pencuci mulut", "Bread and whipped butter": "Roti dan mentega kocok", "Baked this morning, with sea salt.": "Dipanggang pagi ini, dengan garam laut.", "Market soup": "Sup pasar", "Ask what’s in the pot.": "Tanyakan isi pancinya.", "Beet salad": "Salad bit", "Goat cheese, walnuts, dill.": "Keju kambing, kenari, adas sowa.", "Roast half chicken": "Setengah ayam panggang", "Lemon, garlic potatoes, pan juices.": "Lemon, kentang bawang putih, kuah panggangan.", "Mushroom pappardelle": "Pappardelle jamur", "Thyme, parmesan, black pepper.": "Timi, parmesan, lada hitam.", "Steak and fries": "Steik dan kentang goreng", "Herb butter and a green salad.": "Mentega rempah dan salad hijau.", "Olive oil cake": "Kue minyak zaitun", "With soft cream.": "Dengan krim lembut.", "Chocolate pot": "Puding cokelat", "Small, rich, worth it.": "Kecil, pekat, layak dicoba.", "Sunday’s favorite: the roast chicken": "Favorit hari Minggu: ayam panggang", "Come by": "Datang ke sini", "Monday": "Senin", "Tuesday": "Selasa", "Wednesday": "Rabu", "Thursday": "Kamis", "Friday": "Jumat", "Saturday": "Sabtu", "Sunday": "Minggu", "Closed": "Tutup", "5 – 9 pm": "17.00 – 21.00", "5 – 10 pm": "17.00 – 22.00", "11 am – 3 pm": "11.00 – 15.00", "Your Town": "Kota Anda", "Walk-ins are welcome at the counter.": "Belum reservasi? Silakan langsung datang.", "Demo website. Juniper Table is not a real business, and no reservations are sent.": "Situs contoh. Juniper Table bukan usaha sungguhan, dan reservasi tidak dikirim.", "Reserve a table": "Pesan meja", "Reserve table": "Pesan sekarang", "Day": "Hari", "Time": "Jam", "Guests": "Tamu", "Name": "Nama", "Pick a day first.": "Pilih hari dulu.", "Choose a day.": "Silakan pilih hari.", "Choose a time.": "Silakan pilih jam.", "Tell us whose name to hold it under.": "Reservasinya atas nama siapa?", "Make another": "Pesan lagi", " (today)": " (hari ini)", "Tonight at Juniper": "Malam ini di Juniper", "Soup": "Sup", "Special": "Menu spesial", "Pumpkin and ginger": "Labu dan jahe", "Grilled fish with lime butter": "Ikan bakar mentega jeruk nipis", "Edit the board": "Ubah papan", "Save": "Simpan", "Your bookings on this device": "Reservasi Anda di perangkat ini", "Cancel": "Batalkan", "guests": "tamu"};const $=i=>document.getElementById(i),all=q=>[...document.querySelectorAll(q)];
+const load=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))||f}catch(e){return f}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let L=load('jt-l','en'),day=null,time=null,g=2,last=null;
+const t=x=>L==='id'&&D[x]||x,loc=()=>L==='id'?'id-ID':'en-US';
+const fd=ms=>new Date(ms).toLocaleDateString(loc(),{weekday:'short',month:'short',day:'numeric'}),fh=h=>L==='id'?h+'.00':((h%12)||12)+':00 '+(h<12?'am':'pm');
+const nodes=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const k=n.nodeValue.trim();if(D[k]&&!n.parentNode.closest('#bs,#bp,#times'))nodes.push([n,n.nodeValue,k])}
+const prices=all('#menu dt span'),rp=[35,45,55,145,115,185,48,48];
+function chips(box,list,val,pick){box.textContent='';list.forEach(([v,label])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed',v===val);b.onclick=()=>{box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));pick(v)};box.append(b)})}
+const slots=ms=>{const d=new Date(ms).getDay(),now=new Date();return(d===1?[]:d===0?[11,12,13,14]:d>4?[17,18,19,20,21]:[17,18,19,20]).filter(h=>new Date(ms).setHours(h)>now)};
+function times(){if(!day){$('times').textContent=t('Pick a day first.');return}chips($('times'),slots(day).map(h=>[h,fh(h)]),time,v=>{time=v;$('et').textContent=''})}
+function days(){const list=[],x=new Date();x.setHours(0,0,0,0);while(list.length<8){if(slots(+x).length)list.push([+x,fd(+x)]);x.setDate(x.getDate()+1)}chips($('days'),list,day,v=>{day=v;time=null;$('ed').textContent='';times()});times()}
+const line=b=>`${b.n}: ${fd(b.day)}, ${fh(b.time)}, ${b.g} ${t('guests')}`;
+function mine(){const list=load('jt-b',[]),m=$('mine');m.textContent='';if(!list.length)return;m.append(t('Your bookings on this device'));list.forEach((b,i)=>{const p=document.createElement('p'),x=document.createElement('button');p.textContent=line(b)+' ';x.type='button';x.textContent=t('Cancel');x.onclick=()=>{list.splice(i,1);save('jt-b',list);mine()};p.append(x);m.append(p)})}
+function done(){if(!last)return;$('dt').textContent=(L==='id'?'Terima kasih! Ini hanya contoh, tidak ada pesanan sungguhan. ':'Thank you! This is a demo, so nothing was actually booked. ')+line(last)}
+function status(){const x=new Date(),d=x.getDay(),h=x.getHours(),a=d===0?11:17,z=d===1?0:d===0?15:d>4?22:21,o=h>=a&&h<z;$('status').className=o?'open':'';$('status').innerHTML=`<b>${o?(L==='id'?'BUKA':'OPEN'):(L==='id'?'TUTUP':'CLOSED')}</b>`+(o?`<small>${L==='id'?'sampai':'until'} ${fh(z)}</small>`:'')}
+function render(){document.documentElement.lang=L;nodes.forEach(([n,en,k])=>n.nodeValue=L==='id'?en.replace(k,D[k]):en);
+prices.forEach((p,i)=>{p.dataset.en=p.dataset.en||p.textContent;p.textContent=L==='id'?'Rp'+rp[i]+'.000':p.dataset.en});
+const b=load('jt-board',null);$('bs').textContent=b?b[0]:t('Pumpkin and ginger');$('bp').textContent=b?b[1]:t('Grilled fish with lime butter');
+const row=all('#visit th')[(new Date().getDay()+6)%7];all('.now').forEach(e=>e.remove());row.parentNode.className='today';row.insertAdjacentHTML('beforeend',`<span class="now">${t(' (today)')}</span>`);
+$('lang').innerHTML=['en','id'].map(c=>`<span class="${c===L?'on':''}">${c==='en'?'English':'Indonesia'}</span>`).join('');$('copy').textContent=t('Copy address');$('nudge').textContent=L==='id'?'Mau makan di sini? Pesan meja ↓':'Hungry? Save a table ↓';days();mine();done();status()}
+$('lang').onclick=()=>{document.body.classList.add('fade');setTimeout(()=>{L=L==='id'?'en':'id';save('jt-l',L);render();staff();document.body.classList.remove('fade')},180)};
+const d=$('d'),hide=()=>{if(!d.open)return;d.classList.add('out');setTimeout(()=>{d.close();d.classList.remove('out')},200)};
+let used=false,seen=false,idle;const nudge=()=>{if(!used&&!d.open){$('nudge').hidden=false;setTimeout(()=>$('nudge').hidden=true,6000)}};
+const wait=()=>{clearTimeout(idle);if(!seen)idle=setTimeout(()=>{seen=true;nudge()},15000)};
+['scroll','pointermove','keydown','touchstart'].forEach(e=>addEventListener(e,wait,{passive:true}));wait();
+let bottom=false;addEventListener('scroll',()=>{if(!bottom&&innerHeight+scrollY>=document.body.scrollHeight-40){bottom=true;nudge()}},{passive:true});
+all('[data-book],#nudge').forEach(b=>b.onclick=()=>{used=true;$('nudge').hidden=true;d.open?hide():d.show()});$('x').onclick=hide;addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+$('less').onclick=()=>$('g').textContent=g=Math.max(1,g-1);$('more').onclick=()=>$('g').textContent=g=Math.min(8,g+1);
+$('f').onsubmit=e=>{e.preventDefault();const name=$('n').value.trim();$('ed').textContent=day?'':t('Choose a day.');$('et').textContent=time?'':t('Choose a time.');$('en').textContent=name?'':t('Tell us whose name to hold it under.');if(!day||!time||!name)return;if(!slots(day).includes(time)){time=null;days();$('et').textContent=t('Choose a time.');return}
+last={n:name,g,day,time};save('jt-b',load('jt-b',[]).concat(last));mine();$('done').innerHTML=`<p id="dt"></p><button class="btn" id="again">${t('Make another')}</button>`;$('again').onclick=()=>{last=null;day=time=null;$('done').hidden=true;$('f').hidden=false;days()};done();$('f').hidden=true;$('done').hidden=false};
+$('copy').onclick=()=>navigator.clipboard.writeText('24 Sample Street').then(()=>{const c=$('copy');c.textContent='✓ '+(L==='id'?'Tersalin':'Copied');c.classList.add('pop');setTimeout(()=>{c.classList.remove('pop');c.textContent=t('Copy address')},1800)}).catch(()=>{});
+$('eb').onclick=()=>{$('bf').hidden=!$('bf').hidden;$('is').value=$('bs').textContent;$('ip').value=$('bp').textContent};
+$('bf').onsubmit=e=>{e.preventDefault();save('jt-board',[$('is').value.trim()||$('bs').textContent,$('ip').value.trim()||$('bp').textContent]);$('bf').hidden=true;render()};
+function staff(){const id=L==='id',list=load('jt-b',[]),box=$('sl');$('open-staff').textContent=id?'Tampilan staf':'Staff view';$('sh').textContent=id?'Daftar reservasi':'Bookings';box.textContent='';
+const add=(tag,text,to=box)=>{const e=document.createElement(tag);e.textContent=text;to.append(e);return e};
+const btn=(text,fn,to)=>{const b=add('button',text,to);b.type='button';b.onclick=()=>{fn();save('jt-b',list);mine();staff()}};
+if(!list.length){add('p',id?'Belum ada reservasi.':'No bookings yet.');btn(id?'Isi contoh data':'Add sample bookings',()=>{const x=new Date();x.setHours(0,0,0,0);do x.setDate(x.getDate()+1);while(x.getDay()===1);[['Sari',2,18],['Budi',4,19],['Maya',3,19]].forEach(([n,g,h])=>list.push({n,g,day:+x,time:h}))},box);return}
+let prev;[...list].sort((a,b)=>a.day-b.day||a.time-b.time).forEach(b=>{if(b.day!==prev){prev=b.day;const day=list.filter(x=>x.day===b.day);add('h3',`${fd(b.day)} · ${day.reduce((n,x)=>n+x.g,0)} ${t('guests')}`)}
+const row=add('div','');row.className='row';add('span',`${fh(b.time)} · ${b.n} · ${b.g} ${t('guests')}`,row);
+btn(b.seated?(id?'Sudah duduk ✓':'Seated ✓'):(id?'Tandai duduk':'Mark seated'),()=>b.seated=!b.seated,row);btn(t('Cancel'),()=>list.splice(list.indexOf(b),1),row)})}
+$('open-staff').onclick=()=>{hide();staff();$('staff').showModal()};$('sx').onclick=()=>$('staff').close();
+render();
+staff();
+</script>
 </body></html>
